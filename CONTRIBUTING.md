@@ -24,8 +24,8 @@ We leave out: landing pages without docs or an API, wrappers that add little to 
 
    - **Name:** for a repository, use its current `owner/repo` (GitHub redirects renamed repositories, but the badge doesn't).
    - **Stars:** the badge for a GitHub repository, `Hugging Face` for a Hugging Face model or dataset, `–` for anything else.
-   - **License:** the licence GitHub or the model card shows. When the weights are stricter than the code, show the weights' licence, for example `CC-BY-NC (weights)`. Otherwise use one of:
-     - `Other`: a custom licence, or one GitHub does not recognise. Say in the description what it restricts.
+   - **License:** the licence in the repository's licence file or on the model card, or the one its README names if there is no file. GitHub shows "Other" for some standard licences it fails to recognise, so open the file. When the weights are stricter than the code, show the weights' licence, for example `CC-BY-NC (weights)`. Otherwise use one of:
+     - `Other`: a custom licence. Say in the description what it restricts.
      - `Not stated`: a project, model or dataset that gives no licence.
      - `Commercial`: a paid service or SDK; `Commercial, free tier` if it is free within limits.
      - `–`: docs, articles, leaderboards and other pages where a licence does not apply.

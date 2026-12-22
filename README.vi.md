@@ -175,7 +175,7 @@ Model, dữ liệu và dịch vụ cho voice agent tiếng Việt.
 Độ chính xác và chất lượng giọng chênh nhau nhiều, nên hãy đo trên cuộc gọi thật và nghe thử với câu của chính bạn, có cả tên riêng, chữ số và từ tiếng Anh.
 
 > [!TIP]
-> Cột **Giấy phép** ghi giấy phép của code mà GitHub nhận diện được, hoặc giấy phép của weights nếu chặt hơn. "Other" là giấy phép riêng hoặc GitHub không nhận diện được, hãy đọc kỹ trước khi dùng. "Not stated" là không ghi giấy phép: mặc định bạn chưa được phép dùng lại. "Commercial" là dịch vụ trả phí.
+> Cột **Giấy phép** ghi giấy phép của code, hoặc giấy phép của weights nếu chặt hơn. "Other" là giấy phép riêng, giới hạn chính được ghi trong mô tả; hãy đọc kỹ trước khi dùng. "Not stated" là không ghi giấy phép: mặc định bạn chưa được phép dùng lại. "Commercial" là dịch vụ trả phí.
 
 ### Nhận dạng giọng nói tiếng Việt
 
@@ -185,7 +185,7 @@ Model, dữ liệu và dịch vụ cho voice agent tiếng Việt.
 | [VietASR](https://github.com/dangvansam/viet-asr) | ![GitHub stars](https://badgen.net/github/stars/dangvansam/viet-asr) | Apache-2.0 | Zipformer transducer (86M) xuất luôn chữ hoa, dấu câu và chữ số trong một lượt. |
 | [Gipformer](https://github.com/ggroup-ai-lab/gipformer) | ![GitHub stars](https://badgen.net/github/stars/ggroup-ai-lab/gipformer) | CC-BY-NC-4.0 | Zipformer transducer 68M, tối ưu cho âm thanh tổng đài nhiều nhiễu và giọng các vùng miền; bản 1.5 có thêm model streaming với chunk 640 ms, xuất ONNX cho sherpa-onnx. Từ 17/12/2026, mọi checkpoint chuyển từ MIT sang CC BY-NC 4.0, không dùng thương mại. |
 | [Zipformer 30M RNNT (6000h)](https://huggingface.co/hynt/Zipformer-30M-RNNT-6000h) | Hugging Face | CC-BY-NC-ND-4.0 | Transducer nhỏ (30M), train trên 6.000 giờ tiếng Việt, chạy nhanh trên CPU. Có thêm [checkpoint streaming](https://huggingface.co/hynt/Zipformer-30M-RNNT-Streaming-6000h) giải mã theo chunk 16, 32 hoặc 64 frame. |
-| [ViStreamASR](https://github.com/nguyenvulebinh/ViStreamASR) | ![GitHub stars](https://badgen.net/github/stars/nguyenvulebinh/ViStreamASR) | Not stated | Nhận dạng tiếng Việt streaming theo thời gian thực. Không có commit mới từ tháng 7/2025. |
+| [ViStreamASR](https://github.com/nguyenvulebinh/ViStreamASR) | ![GitHub stars](https://badgen.net/github/stars/nguyenvulebinh/ViStreamASR) | MIT | Nhận dạng tiếng Việt streaming theo thời gian thực. Không có commit mới từ tháng 7/2025. Code theo MIT; weights không ghi giấy phép. |
 | [wav2vec2 Vietnamese 250h](https://huggingface.co/nguyenvulebinh/wav2vec2-base-vietnamese-250h) | Hugging Face | CC-BY-NC-4.0 | wav2vec 2.0 fine-tune trên 250 giờ tiếng Việt. |
 | [QUAN-Transcribe](https://github.com/qnguyen3/QUAN-Transcribe) | ![GitHub stars](https://badgen.net/github/stars/qnguyen3/QUAN-Transcribe) | Gemma (weights) | ASR tiếng Việt tốc độ cao, dùng backbone EmbeddingGemma. Weights cần xin quyền truy cập, theo Gemma Terms of Use. |
 | [Parakeet CTC 0.6B Vietnamese](https://huggingface.co/nvidia/parakeet-ctc-0.6b-Vietnamese) | Hugging Face | NVIDIA Open Model License | ASR tiếng Việt pha tiếng Anh của NVIDIA, train trên hơn 2.000 giờ, có dấu câu và viết hoa; được phép dùng thương mại. |

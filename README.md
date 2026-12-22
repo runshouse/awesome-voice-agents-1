@@ -186,7 +186,7 @@ Common starting points for each need, not a ranking. Each name links to its entr
 | Tests before launch | [τ²-bench](https://github.com/sierra-research/tau2-bench) for tasks, [voicetest](https://github.com/voicetestdev/voicetest) for simulated calls | [Evaluation and benchmarks](#evaluation-and-benchmarks) |
 
 > [!TIP]
-> **Reading the License column.** It shows the code licence GitHub detects, or the model-weights licence when that is stricter (for example `CC-BY-NC (weights)`). "Other" means a custom or undetected licence: read it before shipping. "Not stated" means the project gives no licence, so by default you have no permission to reuse it. "Commercial" marks paid services; "Commercial, free tier" ones are free within limits.
+> **Reading the License column.** It shows the code licence, or the model-weights licence when that is stricter (for example `CC-BY-NC (weights)`). "Other" means a custom licence, with its main restriction in the description: read it before shipping. "Not stated" means the project gives no licence, so by default you have no permission to reuse it. "Commercial" marks paid services; "Commercial, free tier" ones are free within limits.
 
 <div align="right"><a href="#contents">↑ Back to contents</a></div>
 
@@ -570,7 +570,7 @@ Listen to each one with your own sentences before you choose, including names, n
 | [CosyVoice](https://github.com/QwenAudio/CosyVoice) | ![GitHub stars](https://badgen.net/github/stars/QwenAudio/CosyVoice) | Apache-2.0 | Multilingual streaming TTS with low first-packet latency. |
 | [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) | ![GitHub stars](https://badgen.net/github/stars/kyutai-labs/pocket-tts) | CC-BY-4.0 (weights) | Small TTS from Kyutai that runs in real time on CPU. Code MIT; the weights are CC-BY-4.0 behind a Hugging Face access form, and some bundled voices are non-commercial. |
 | [KittenTTS](https://github.com/KittenML/KittenTTS) | ![GitHub stars](https://badgen.net/github/stars/KittenML/KittenTTS) | Apache-2.0 | Tiny TTS (and now ASR) models for CPU and edge devices. The small models are Apache-2.0; the 1.7B Kitten TTS 2 is under a community licence that ends once annual revenue or total funding passes USD 1 million. |
-| [NeuTTS](https://github.com/neuphonic/neutts) | ![GitHub stars](https://badgen.net/github/stars/neuphonic/neutts) | Other | On-device TTS with instant voice cloning; GGUF builds run on phones. |
+| [NeuTTS](https://github.com/neuphonic/neutts) | ![GitHub stars](https://badgen.net/github/stars/neuphonic/neutts) | Other | On-device TTS with instant voice cloning; GGUF builds run on phones. NeuTTS Air is Apache-2.0; Nano is under Neuphonic's own licence, free for commercial use only below USD 5 million annual revenue. |
 | [Vui](https://github.com/fluxions-ai/vui) | ![GitHub stars](https://badgen.net/github/stars/fluxions-ai/vui) | Apache-2.0 | Small conversational TTS trained on real conversations; streams on CPU and ships with a reference voice assistant. |
 | [Orpheus TTS](https://github.com/canopyai/Orpheus-TTS) | ![GitHub stars](https://badgen.net/github/stars/canopyai/Orpheus-TTS) | Apache-2.0 | Llama-based TTS with emotion tags and streaming. |
 | [MOSS-TTS](https://github.com/OpenMOSS/MOSS-TTS) | ![GitHub stars](https://badgen.net/github/stars/OpenMOSS/MOSS-TTS) | Apache-2.0 | Model family for long-form speech, dialogue and real-time streaming TTS. |
@@ -686,7 +686,7 @@ Checked against each project's README, model card and licence on 2026-12-17. "No
 | :--- | :--- | :--- | :--- |
 | [openWakeWord](https://github.com/dscripka/openWakeWord) | ![GitHub stars](https://badgen.net/github/stars/dscripka/openWakeWord) | Apache-2.0 | Open wake-word detection, trainable on synthetic speech. |
 | [microWakeWord](https://github.com/OHF-Voice/micro-wake-word) | ![GitHub stars](https://badgen.net/github/stars/OHF-Voice/micro-wake-word) | Apache-2.0 | Wake-word training framework for microcontrollers; used by ESPHome voice devices. |
-| [ESP-SR](https://github.com/espressif/esp-sr) | ![GitHub stars](https://badgen.net/github/stars/espressif/esp-sr) | Other | Espressif's speech library: WakeNet wake words, MultiNet commands and an audio front end. |
+| [ESP-SR](https://github.com/espressif/esp-sr) | ![GitHub stars](https://badgen.net/github/stars/espressif/esp-sr) | Other | Espressif's speech library: WakeNet wake words, MultiNet commands and an audio front end. Espressif's MIT-style licence covers use on Espressif chips only. |
 | [Porcupine](https://github.com/Picovoice/porcupine) | ![GitHub stars](https://badgen.net/github/stars/Picovoice/porcupine) | Commercial, free tier | Commercial on-device wake-word engine, free for personal use. |
 
 <div align="right"><a href="#contents">↑ Back to contents</a></div>
@@ -716,14 +716,14 @@ Voice agents in hardware: AI toys and companions, desktop robots (embodied AI), 
 | [xiaozhi-esp32-server](https://github.com/xinnan-tech/xiaozhi-esp32-server) | ![GitHub stars](https://badgen.net/github/stars/xinnan-tech/xiaozhi-esp32-server) | MIT | The most complete self-hosted server (Python, with a Java/Vue management console): pluggable ASR, LLM, vision LLM and TTS, multi-user voiceprint recognition, memory, RAGFlow knowledge base, MCP endpoint and MQTT + UDP gateway. Docs mainly in Chinese. |
 | [xiaozhi-esp32-server-java](https://github.com/joey-zhou/xiaozhi-esp32-server-java) | ![GitHub stars](https://badgen.net/github/stars/joey-zhou/xiaozhi-esp32-server-java) | MIT | Java server and management platform: device monitoring, custom voices, role switching and conversation history. |
 | [xiaozhi-esp32-server-golang](https://github.com/hackers365/xiaozhi-esp32-server-golang) | ![GitHub stars](https://badgen.net/github/stars/hackers365/xiaozhi-esp32-server-golang) | MIT | Go server with WebSocket and MQTT + UDP, voiceprint recognition, voice cloning, knowledge base and remote MCP. |
-| [xiaozhi-server-go](https://github.com/AnimeAIChat/xiaozhi-server-go) | ![GitHub stars](https://badgen.net/github/stars/AnimeAIChat/xiaozhi-server-go) | Other | Another Go implementation of the XiaoZhi server. |
+| [xiaozhi-server-go](https://github.com/AnimeAIChat/xiaozhi-server-go) | ![GitHub stars](https://badgen.net/github/stars/AnimeAIChat/xiaozhi-server-go) | Other | Another Go implementation of the XiaoZhi server. Apache-2.0 with extra conditions: no multi-tenant service without permission, and the console's logo must stay. |
 | [xiaozhi-mqtt-gateway](https://github.com/78/xiaozhi-mqtt-gateway) | ![GitHub stars](https://badgen.net/github/stars/78/xiaozhi-mqtt-gateway) | MIT | MQTT + UDP gateway that load-balances devices across WebSocket backends. |
 | [py-xiaozhi](https://github.com/huangjunsen0406/py-xiaozhi) | ![GitHub stars](https://badgen.net/github/stars/huangjunsen0406/py-xiaozhi) | MIT | Python client that turns a desktop or Linux board into a XiaoZhi device, with MCP tools and IoT control. |
 | [xiaozhi-android-client](https://github.com/TOM88812/xiaozhi-android-client) | ![GitHub stars](https://badgen.net/github/stars/TOM88812/xiaozhi-android-client) | Apache-2.0 | Flutter voice client for Android and iOS that speaks the XiaoZhi protocol. |
 | [xiaozhi-ios](https://github.com/goodko/xiaozhi-ios) | ![GitHub stars](https://badgen.net/github/stars/goodko/xiaozhi-ios) | MIT | SwiftUI client with a Live2D avatar, realtime voice and MCP tools. |
 | [xiaozhi-linux](https://github.com/100askTeam/xiaozhi-linux) | ![GitHub stars](https://badgen.net/github/stars/100askTeam/xiaozhi-linux) | Not stated | XiaoZhi client for embedded Linux boards. |
-| [solution-xiaozhiAI](https://github.com/QuecPython/solution-xiaozhiAI) | ![GitHub stars](https://badgen.net/github/stars/QuecPython/solution-xiaozhiAI) | Not stated | XiaoZhi on Quectel 4G modules with QuecPython. |
-| [mcp-calculator](https://github.com/78/mcp-calculator) | ![GitHub stars](https://badgen.net/github/stars/78/mcp-calculator) | Not stated | Sample that connects local MCP tools to a XiaoZhi MCP endpoint over WebSocket. |
+| [solution-xiaozhiAI](https://github.com/QuecPython/solution-xiaozhiAI) | ![GitHub stars](https://badgen.net/github/stars/QuecPython/solution-xiaozhiAI) | Apache-2.0 | XiaoZhi on Quectel 4G modules with QuecPython. |
+| [mcp-calculator](https://github.com/78/mcp-calculator) | ![GitHub stars](https://badgen.net/github/stars/78/mcp-calculator) | MIT | Sample that connects local MCP tools to a XiaoZhi MCP endpoint over WebSocket. |
 | [mcp-endpoint-server](https://github.com/xinnan-tech/mcp-endpoint-server) | ![GitHub stars](https://badgen.net/github/stars/xinnan-tech/mcp-endpoint-server) | MIT | Self-hosted MCP endpoint, so your own tools can register with a self-hosted XiaoZhi server. |
 | [xiaozhi-mcphub](https://github.com/huangjunsen0406/xiaozhi-mcphub) | ![GitHub stars](https://badgen.net/github/stars/huangjunsen0406/xiaozhi-mcphub) | Apache-2.0 | MCP bridge that connects many MCP servers to XiaoZhi. |
 | [ha-mcp-for-xiaozhi](https://github.com/c1pher-cn/ha-mcp-for-xiaozhi) | ![GitHub stars](https://badgen.net/github/stars/c1pher-cn/ha-mcp-for-xiaozhi) | MIT | Home Assistant integration that exposes your home to XiaoZhi as MCP tools. |
@@ -740,12 +740,12 @@ Voice agents in hardware: AI toys and companions, desktop robots (embodied AI), 
 | [LiveKit ESP32 SDK](https://github.com/livekit/client-sdk-esp32) | ![GitHub stars](https://badgen.net/github/stars/livekit/client-sdk-esp32) | Apache-2.0 | Puts an ESP32-S3 or P4 in a LiveKit room to talk to LiveKit Agents. Developer preview. |
 | [Pipecat ESP32](https://github.com/pipecat-ai/pipecat-esp32) | ![GitHub stars](https://badgen.net/github/stars/pipecat-ai/pipecat-esp32) | MIT | Pipecat client SDK for ESP32 over WebRTC. |
 | [ESP WebRTC Solution](https://github.com/espressif/esp-webrtc-solution) | ![GitHub stars](https://badgen.net/github/stars/espressif/esp-webrtc-solution) | Not stated | Espressif's WebRTC stack for ESP32, with demos for the OpenAI Realtime API and Agora voice agents. |
-| [ESP-ADF](https://github.com/espressif/esp-adf) | ![GitHub stars](https://badgen.net/github/stars/espressif/esp-adf) | Other | Espressif's audio framework: codecs, pipelines and echo cancellation. |
-| [ESP-Skainet](https://github.com/espressif/esp-skainet) | ![GitHub stars](https://badgen.net/github/stars/espressif/esp-skainet) | Other | Espressif's offline voice assistant reference. |
+| [ESP-ADF](https://github.com/espressif/esp-adf) | ![GitHub stars](https://badgen.net/github/stars/espressif/esp-adf) | Other | Espressif's audio framework: codecs, pipelines and echo cancellation. Espressif's MIT-style licence covers use on Espressif chips only. |
+| [ESP-Skainet](https://github.com/espressif/esp-skainet) | ![GitHub stars](https://badgen.net/github/stars/espressif/esp-skainet) | Other | Espressif's offline voice assistant reference. Espressif's MIT-style licence covers use on Espressif chips only. |
 | [ESP-BOX](https://github.com/espressif/esp-box) | ![GitHub stars](https://badgen.net/github/stars/espressif/esp-box) | Apache-2.0 | Espressif's ESP32-S3-BOX development kit, with microphones, speaker and screen: a common first target for XiaoZhi and other voice firmware. |
 | [EchoKit Box](https://github.com/second-state/echokit_box) | ![GitHub stars](https://badgen.net/github/stars/second-state/echokit_box) | GPL-3.0 | ESP32 firmware for the EchoKit voice device; pairs with EchoKit Server. |
 | [StackFlow](https://github.com/m5stack/StackFlow) | ![GitHub stars](https://badgen.net/github/stars/m5stack/StackFlow) | MIT | M5Stack's on-device AI framework (ASR, LLM, TTS) for its LLM modules. |
-| [TuyaOpen](https://github.com/tuya/TuyaOpen) | ![GitHub stars](https://badgen.net/github/stars/tuya/TuyaOpen) | Other | Tuya's open AI + IoT SDK for its T-series chips and ESP32: wake word, ASR, TTS and LLM agents, with Tuya Cloud for remote control and OTA. |
+| [TuyaOpen](https://github.com/tuya/TuyaOpen) | ![GitHub stars](https://badgen.net/github/stars/tuya/TuyaOpen) | Apache-2.0 | Tuya's open AI + IoT SDK for its T-series chips and ESP32: wake word, ASR, TTS and LLM agents, with Tuya Cloud for remote control and OTA. |
 
 ### AI toys and companions
 
@@ -756,8 +756,8 @@ Talking plush toys, desk companions and kids' devices. Most stream to a cloud mo
 
 | Name | Stars | License | Description |
 | :--- | :--- | :--- | :--- |
-| [ElatoAI](https://github.com/akdeb/ElatoAI) | ![GitHub stars](https://badgen.net/github/stars/akdeb/ElatoAI) | Other | ESP32 firmware and server for AI toys and companions on OpenAI, Gemini, ElevenLabs and other realtime APIs. |
-| [OpenToys](https://github.com/akdeb/OpenToys) | ![GitHub stars](https://badgen.net/github/stars/akdeb/OpenToys) | Not stated | Local-first AI toys and companions: an ESP32 talks to models running on your own Mac. |
+| [ElatoAI](https://github.com/akdeb/ElatoAI) | ![GitHub stars](https://badgen.net/github/stars/akdeb/ElatoAI) | MIT | ESP32 firmware and server for AI toys and companions on OpenAI, Gemini, ElevenLabs and other realtime APIs. |
+| [OpenToys](https://github.com/akdeb/OpenToys) | ![GitHub stars](https://badgen.net/github/stars/akdeb/OpenToys) | MIT | Local-first AI toys and companions: an ESP32 talks to models running on your own Mac. |
 | [FoloToy self-hosting](https://github.com/FoloToy/folotoy-server-self-hosting) | ![GitHub stars](https://badgen.net/github/stars/FoloToy/folotoy-server-self-hosting) | GPL-3.0 | Configs for running the server behind FoloToy's AI toys yourself, with your own STT, LLM and TTS. |
 
 ### Robots
@@ -772,7 +772,7 @@ Desktop and companion robots, where the agent also moves: the LLM calls tools fo
 | [StackChan (M5Stack)](https://github.com/m5stack/StackChan) | ![GitHub stars](https://badgen.net/github/stars/m5stack/StackChan) | Not stated | Official firmware, app and server for M5Stack's CoreS3-based desktop robot with an AI agent, expressions and two servos. |
 | [Stack-chan](https://github.com/stack-chan/stack-chan) | ![GitHub stars](https://badgen.net/github/stars/stack-chan/stack-chan) | Apache-2.0 | The original community M5Stack robot, programmed in JavaScript. |
 | [AI Stack-chan Ex](https://github.com/ronron-gh/AI_StackChan_Ex) | ![GitHub stars](https://badgen.net/github/stars/ronron-gh/AI_StackChan_Ex) | MIT | Stack-chan firmware with many AI and speech services and YAML configuration (docs in Japanese). |
-| [stackchan-mcp](https://github.com/kisaragi-mochi/stackchan-mcp) | ![GitHub stars](https://badgen.net/github/stars/kisaragi-mochi/stackchan-mcp) | Other | MCP gateway that lets any MCP client move, see through and speak with a StackChan running XiaoZhi. |
+| [stackchan-mcp](https://github.com/kisaragi-mochi/stackchan-mcp) | ![GitHub stars](https://badgen.net/github/stars/kisaragi-mochi/stackchan-mcp) | MIT | MCP gateway that lets any MCP client move, see through and speak with a StackChan running XiaoZhi. An optional servo library in the firmware is GPL-3.0. |
 | [Otto + XiaoZhi](https://github.com/txp666/ottodiy-docs) | ![GitHub stars](https://badgen.net/github/stars/txp666/ottodiy-docs) | MIT | Docs for the open Otto walking robot driven by XiaoZhi voice and MCP. |
 | [wire-pod](https://github.com/kercre123/wire-pod) | ![GitHub stars](https://badgen.net/github/stars/kercre123/wire-pod) | MIT | Free server that brings voice commands back to Anki Vector robots, with optional LLM answers. |
 
@@ -788,7 +788,7 @@ Desktop and companion robots, where the agent also moves: the LLM calls tools fo
 | Name | Stars | License | Description |
 | :--- | :--- | :--- | :--- |
 | [Home Assistant Assist](https://www.home-assistant.io/voice_control/) | – | – | Local voice control with pluggable STT, TTS and LLM conversation agents. |
-| [Home Assistant Voice PE](https://github.com/esphome/home-assistant-voice-pe) | ![GitHub stars](https://badgen.net/github/stars/esphome/home-assistant-voice-pe) | Other | ESPHome firmware for the open Home Assistant Voice Preview Edition speaker. |
+| [Home Assistant Voice PE](https://github.com/esphome/home-assistant-voice-pe) | ![GitHub stars](https://badgen.net/github/stars/esphome/home-assistant-voice-pe) | GPL-3.0, MIT | ESPHome firmware for the open Home Assistant Voice Preview Edition speaker. C++ code is GPL-3.0, the rest MIT. |
 | [Wyoming protocol](https://github.com/OHF-Voice/wyoming) | ![GitHub stars](https://badgen.net/github/stars/OHF-Voice/wyoming) | MIT | Simple peer-to-peer protocol that connects wake word, STT and TTS services to Home Assistant. |
 | [Linux Voice Assistant](https://github.com/OHF-Voice/linux-voice-assistant) | ![GitHub stars](https://badgen.net/github/stars/OHF-Voice/linux-voice-assistant) | Apache-2.0 | Voice satellite for Home Assistant on Linux using the ESPHome protocol. |
 | [OpenVoiceOS](https://github.com/OpenVoiceOS/ovos-core) | ![GitHub stars](https://badgen.net/github/stars/OpenVoiceOS/ovos-core) | Apache-2.0 | Open voice assistant platform, successor to Mycroft. |
@@ -797,7 +797,7 @@ Desktop and companion robots, where the agent also moves: the LLM calls tools fo
 
 | Name | Stars | License | Description |
 | :--- | :--- | :--- | :--- |
-| [RunAnywhere](https://github.com/RunanywhereAI/runanywhere-sdks) | ![GitHub stars](https://badgen.net/github/stars/RunanywhereAI/runanywhere-sdks) | Other | SDKs for running STT, LLM and TTS locally on iOS, Android and desktop. |
+| [RunAnywhere](https://github.com/RunanywhereAI/runanywhere-sdks) | ![GitHub stars](https://badgen.net/github/stars/RunanywhereAI/runanywhere-sdks) | Other | SDKs for running STT, LLM and TTS locally on iOS, Android and desktop. Free for companies only while both total funding and annual revenue are below USD 1 million. |
 | [Izwi](https://github.com/izwi-ai/izwi) | ![GitHub stars](https://badgen.net/github/stars/izwi-ai/izwi) | Apache-2.0 | Local STT, TTS, voice cloning and voice chat behind an OpenAI-compatible API. |
 | [Parlor](https://github.com/fikrikarim/parlor) | ![GitHub stars](https://badgen.net/github/stars/fikrikarim/parlor) | Apache-2.0 | On-device realtime multimodal voice assistant. |
 | [AIRI](https://github.com/moeru-ai/airi) | ![GitHub stars](https://badgen.net/github/stars/moeru-ai/airi) | MIT | Self-hosted AI companion with realtime voice chat and Live2D/VRM avatars. |
@@ -835,7 +835,7 @@ This section is also in the [Vietnamese guide](README.vi.md#giọng-nói-tiếng
 | [VietASR](https://github.com/dangvansam/viet-asr) | ![GitHub stars](https://badgen.net/github/stars/dangvansam/viet-asr) | Apache-2.0 | Zipformer transducer (86M) that outputs casing, punctuation and numbers in one pass. |
 | [Gipformer](https://github.com/ggroup-ai-lab/gipformer) | ![GitHub stars](https://badgen.net/github/stars/ggroup-ai-lab/gipformer) | CC-BY-NC-4.0 | 68M Zipformer transducer tuned for noisy call-center audio across regional accents; version 1.5 adds a streaming model with 640 ms chunks, shipped as ONNX for sherpa-onnx. All checkpoints moved from MIT to non-commercial CC BY-NC 4.0 on 2026-12-17. |
 | [Zipformer 30M RNNT (6000h)](https://huggingface.co/hynt/Zipformer-30M-RNNT-6000h) | Hugging Face | CC-BY-NC-ND-4.0 | Small 30M transducer trained on 6,000 hours of Vietnamese, fast on CPU. A [streaming checkpoint](https://huggingface.co/hynt/Zipformer-30M-RNNT-Streaming-6000h) decodes in chunks of 16, 32 or 64 frames. |
-| [ViStreamASR](https://github.com/nguyenvulebinh/ViStreamASR) | ![GitHub stars](https://badgen.net/github/stars/nguyenvulebinh/ViStreamASR) | Not stated | Realtime streaming Vietnamese ASR. No commits since July 2025. |
+| [ViStreamASR](https://github.com/nguyenvulebinh/ViStreamASR) | ![GitHub stars](https://badgen.net/github/stars/nguyenvulebinh/ViStreamASR) | MIT | Realtime streaming Vietnamese ASR. No commits since July 2025. The code is MIT; no licence is stated for the weights. |
 | [wav2vec2 Vietnamese 250h](https://huggingface.co/nguyenvulebinh/wav2vec2-base-vietnamese-250h) | Hugging Face | CC-BY-NC-4.0 | wav2vec 2.0 fine-tuned on 250 hours of Vietnamese. |
 | [QUAN-Transcribe](https://github.com/qnguyen3/QUAN-Transcribe) | ![GitHub stars](https://badgen.net/github/stars/qnguyen3/QUAN-Transcribe) | Gemma (weights) | Fast Vietnamese ASR on an EmbeddingGemma backbone. Gated weights under the Gemma Terms of Use. |
 | [Parakeet CTC 0.6B Vietnamese](https://huggingface.co/nvidia/parakeet-ctc-0.6b-Vietnamese) | Hugging Face | NVIDIA Open Model License | NVIDIA's Vietnamese–English code-switching ASR, trained on more than 2,000 hours, with punctuation and capitalisation; cleared for commercial use. |
@@ -962,7 +962,7 @@ Measure what users feel: time to first audio, interruptions handled, tasks compl
 | [τ²-bench](https://github.com/sierra-research/tau2-bench) | ![GitHub stars](https://badgen.net/github/stars/sierra-research/tau2-bench) | MIT | Tool-use tasks with simulated users and verifiable outcomes, including a full-duplex voice mode. |
 | [EVA](https://github.com/ServiceNow/eva) | ![GitHub stars](https://badgen.net/github/stars/ServiceNow/eva) | MIT | Scores task accuracy and spoken-conversation quality over complete voice-agent interactions. |
 | [voicetest](https://github.com/voicetestdev/voicetest) | ![GitHub stars](https://badgen.net/github/stars/voicetestdev/voicetest) | Apache-2.0 | Test harness that imports agents from Retell, Vapi, Bland and LiveKit and runs simulated calls judged by LLMs. |
-| [Full-Duplex-Bench](https://github.com/DanielLin94144/Full-Duplex-Bench) | ![GitHub stars](https://badgen.net/github/stars/DanielLin94144/Full-Duplex-Bench) | Other | Benchmark suite for full-duplex models: pauses, backchannels, interruptions and overlapping speech, then live conversations with an automated examiner and tool use. |
+| [Full-Duplex-Bench](https://github.com/DanielLin94144/Full-Duplex-Bench) | ![GitHub stars](https://badgen.net/github/stars/DanielLin94144/Full-Duplex-Bench) | CC-BY-NC-4.0 | Benchmark suite for full-duplex models: pauses, backchannels, interruptions and overlapping speech, then live conversations with an automated examiner and tool use. Code and data are for non-commercial use, and some clips are gated separately. |
 | [eot-bench](https://github.com/livekit/eot-bench) | ![GitHub stars](https://badgen.net/github/stars/livekit/eot-bench) | Apache-2.0 | End-of-turn detection benchmark with a dataset of real conversations between people and agents in 14 languages (not Vietnamese). Made by LiveKit to evaluate its own turn detector. |
 | [STT benchmark](https://github.com/pipecat-ai/stt-benchmark) | ![GitHub stars](https://badgen.net/github/stars/pipecat-ai/stt-benchmark) | BSD-2-Clause | Compares streaming STT services on English speech by time to the final transcript and by errors that change the meaning. |
 | [Multi-Turn Eval](https://github.com/kwindla/aiewf-eval) | ![GitHub stars](https://badgen.net/github/stars/kwindla/aiewf-eval) | Not stated | Runs LLMs and speech-to-speech models through scripted 30-turn conversations and scores tool calls, instruction following, grounding and time to the first answer. Behind Pipecat's voice readiness results. |
@@ -996,7 +996,7 @@ Measure what users feel: time to first audio, interruptions handled, tasks compl
 | [speech-trident](https://github.com/ga642381/speech-trident) | ![GitHub stars](https://badgen.net/github/stars/ga642381/speech-trident) | Not stated | Speech and audio LLMs, representation learning and codec models. |
 | [awesome-voice-conversion](https://github.com/JeffC0628/awesome-voice-conversion) | ![GitHub stars](https://badgen.net/github/stars/JeffC0628/awesome-voice-conversion) | Apache-2.0 | Voice conversion projects and communities. |
 | [awesome-diarization](https://github.com/wq2012/awesome-diarization) | ![GitHub stars](https://badgen.net/github/stars/wq2012/awesome-diarization) | Apache-2.0 | Speaker diarization papers, libraries and datasets. |
-| [awesome-ai-agents](https://github.com/e2b-dev/awesome-ai-agents) | ![GitHub stars](https://badgen.net/github/stars/e2b-dev/awesome-ai-agents) | Other | AI agents in general. |
+| [awesome-ai-agents](https://github.com/e2b-dev/awesome-ai-agents) | ![GitHub stars](https://badgen.net/github/stars/e2b-dev/awesome-ai-agents) | CC-BY-NC-SA-4.0 | AI agents in general. |
 | [whobot-ai/awesome-voice-agents](https://github.com/whobot-ai/awesome-voice-agents) | ![GitHub stars](https://badgen.net/github/stars/whobot-ai/awesome-voice-agents) | CC0-1.0 | A broader voice agent list in English and Chinese, and the inspiration for this one. |
 | [Awesome-Full-Duplex-SDM](https://github.com/Ruiqi-Yan/Awesome-Full-Duplex-SDM) | ![GitHub stars](https://badgen.net/github/stars/Ruiqi-Yan/Awesome-Full-Duplex-SDM) | Not stated | Papers, models, datasets and benchmarks for full-duplex spoken dialogue, updated as new models appear. |
 
