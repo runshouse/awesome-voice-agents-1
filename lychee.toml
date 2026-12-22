@@ -22,4 +22,7 @@ exclude = [
   # Rejects or times out on automated clients; checked by hand.
   '^https://vapi\.ai',
   '^https://www\.twilio\.com/',
+  # Down since 2026-12-18 (503 from EURECOM's server). Temporary: remove
+  # once it answers again.
+  '^https://www\.asvspoof\.org/',
 ]
