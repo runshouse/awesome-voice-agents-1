@@ -28,6 +28,11 @@ FILES = {
     "README.vi.md": ("| Tên | Sao | Giấy phép | Mô tả |", "## Mục lục", "## Giọng nói tiếng Việt"),
 }
 STALE_DAYS = 548  # about 18 months
+# Labels that mean the same as one CONTRIBUTING.md defines -> the one to use.
+LICENSE_LABELS = {
+    "custom": "Other", "proprietary": "Commercial", "paid": "Commercial", "noassertion": "Other",
+    "none": "Not stated", "unknown": "Not stated", "unlicensed": "Not stated", "n/a": "–", "-": "–",
+}
 GITHUB_REPO = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)")
 # A model or dataset page, not a Space, course or doc.
 HF_REPO = re.compile(r"https://huggingface\.co/(?!spaces/|learn/|docs/|blog/)(datasets/)?([\w.-]+/[\w.-]+)")
@@ -99,6 +104,8 @@ def check_format(file: str, lines: list[str]) -> list[tuple]:
 
         if not lic:
             error(file, n, "License must not be empty ('–' for docs and articles, 'Commercial' for paid services)")
+        elif lic.lower() in LICENSE_LABELS:
+            error(file, n, f"License: use '{LICENSE_LABELS[lic.lower()]}' instead of '{lic}'")
         if not desc:
             error(file, n, "Description must not be empty")
         elif not desc.endswith("."):
@@ -207,10 +214,13 @@ def check_remote(entries: list[tuple]) -> None:
         hf = HF_REPO.fullmatch(url)
         if hf:
             kind = "datasets" if hf.group(1) else "models"
-            status, _ = fetch(f"https://huggingface.co/api/{kind}/{hf.group(2)}", None)
+            status, data = fetch(f"https://huggingface.co/api/{kind}/{hf.group(2)}", None)
             # Hugging Face answers 401 for a missing (or private) repository.
             if status in (401, 404):
                 error("README.md", n, f"Hugging Face {kind[:-1]} not found: {hf.group(2)}")
+            elif status != 200:
+                warnings.append(f"README.md:{n}: could not check {hf.group(2)} on Hugging Face "
+                                f"(status {status} {data.get('error', '')})".rstrip())
 
 
 def main() -> int:

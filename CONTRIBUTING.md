@@ -24,12 +24,17 @@ We leave out: landing pages without docs or an API, wrappers that add little to 
 
    - **Name:** for a repository, use its current `owner/repo` (GitHub redirects renamed repositories, but the badge doesn't).
    - **Stars:** the badge for a GitHub repository, `Hugging Face` for a Hugging Face model or dataset, `–` for anything else.
-   - **License:** the licence GitHub or the model card shows. When the weights are stricter than the code, show the weights' licence, for example `CC-BY-NC (weights)`. Use `Other` for a custom licence, `Commercial` for a paid service and `–` for docs and articles.
+   - **License:** the licence GitHub or the model card shows. When the weights are stricter than the code, show the weights' licence, for example `CC-BY-NC (weights)`. Otherwise use one of:
+     - `Other`: a custom licence, or one GitHub does not recognise. Say in the description what it restricts.
+     - `Not stated`: a project, model or dataset that gives no licence.
+     - `Commercial`: a paid service or SDK; `Commercial, free tier` if it is free within limits.
+     - `–`: docs, articles, leaderboards and other pages where a licence does not apply.
    - **Description:** ends with a period.
 3. Write the description yourself. Say what it is and why an agent builder would care; skip "state-of-the-art", "blazing fast" and emoji.
 4. If the licence needs explaining (code and weights differ, non-commercial terms), add one short sentence to the description.
 5. Add new rows at the end of the table unless the section is ordered by another rule.
-6. Adding to the **Vietnamese voice** section? Add the same row to the same table in [README.vi.md](README.vi.md), with the description in Vietnamese. If you don't write Vietnamese, copy the English description and a maintainer will translate it. Other sections exist only in README.md.
+6. Is it a speech model that fits one of the **Choosing an open … model** tables? Add a row there too, with the name linked. Fill it in from the README, model card and licence, write "Not stated" where they are silent, and check that the conclusions under the table still hold.
+7. Adding to the **Vietnamese voice** section? Add the same row to the same table in [README.vi.md](README.vi.md), with the description in Vietnamese. If you don't write Vietnamese, copy the English description and a maintainer will translate it. Other sections exist only in README.md.
 
 ## Pull requests
 
@@ -44,7 +49,7 @@ We leave out: landing pages without docs or an API, wrappers that add little to 
   lychee --config lychee.toml README.md
   ```
 
-  The first checks the table format, duplicates and the table of contents; add `--github` to also check that every repository still exists and is not archived. The second checks every link with [lychee](https://github.com/lycheeverse/lychee).
+  The first checks the table format, licence labels, duplicates, the table of contents and that both READMEs list the same Vietnamese entries; add `--github` to also check that every repository still exists and is not archived. The second checks every link with [lychee](https://github.com/lycheeverse/lychee).
 
 - Removing a dead or archived project is as welcome as adding a new one.
 
