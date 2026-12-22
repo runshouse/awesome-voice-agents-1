@@ -25,7 +25,7 @@
 Bản tiếng Việt này là **phần hướng dẫn**: giải thích cách một voice agent hoạt động, gợi ý nên bắt đầu từ đâu, và liệt kê đầy đủ tài nguyên cho tiếng Việt. Danh sách đầy đủ hơn 300 project nằm ở [bản tiếng Anh](README.md); mỗi nhóm bên dưới có link thẳng tới bảng tương ứng.
 
 > [!NOTE]
-> **Mọi mục đều được kiểm tra trước khi đưa vào:** repo GitHub còn tồn tại đúng tên và không bị archive, model và dataset trên Hugging Face còn truy cập được. CI kiểm tra lại hằng tuần. Danh sách do [Vector Nguyen](https://github.com/vectornguyen76) duy trì.
+> **Mọi mục đều được kiểm tra trước khi đưa vào:** repo GitHub còn tồn tại đúng tên và không bị archive, model và dataset trên Hugging Face còn truy cập được. CI kiểm tra lại hằng tuần. Một vài project lâu không cập nhật vẫn được giữ vì còn được tham khảo nhiều. Danh sách do [Vector Nguyen](https://github.com/vectornguyen76) duy trì.
 
 ## Mục lục
 
@@ -66,15 +66,15 @@ flowchart LR
     class X speak
 ```
 
-- **Truyền tải (transport)** đưa âm thanh đi và về. WebRTC lo phần mạng chập chờn và khử tiếng vọng cho trình duyệt và app; cuộc gọi điện thoại đi qua SIP hoặc một WebSocket truyền luồng âm thanh cuộc gọi. Xem [Telephony and transport](README.md#telephony-and-transport).
+- **Truyền tải (transport)** đưa âm thanh đi và về. WebRTC lo phần mạng chập chờn và khử tiếng vọng cho trình duyệt và app; với phần cứng của riêng bạn thì phải tự thêm bước [khử tiếng vọng](README.md#echo-cancellation). Cuộc gọi điện thoại đi qua SIP hoặc một WebSocket truyền luồng âm thanh cuộc gọi. Xem [Telephony and transport](README.md#telephony-and-transport).
 - **VAD (phát hiện giọng nói)** phân biệt tiếng người với khoảng lặng và tiếng ồn. Nó quyết định đoạn nào gửi sang STT, và nhận ra khi người dùng nói chen để agent dừng nói (barge-in).
 - **STT (nhận dạng giọng nói)** chuyển lời nói thành chữ, tốt nhất là trả kết quả từng phần ngay khi người dùng còn đang nói.
-- **Nhận biết lượt nói (turn detection)** quyết định người dùng đã nói xong chưa. Chờ một khoảng im lặng cố định thì hoặc chậm, hoặc cắt ngang người ta; các model hiểu ngữ nghĩa và ngữ điệu làm tốt hơn.
-- **LLM** soạn câu trả lời và gọi tool. Đẩy chữ sang TTS theo từng câu ngay khi LLM sinh ra sẽ che được phần lớn độ trễ của nó.
+- **Nhận biết lượt nói (turn detection)** quyết định người dùng đã nói xong chưa. Chờ một khoảng im lặng cố định thì hoặc chậm, hoặc cắt lời người dùng; các model hiểu ngữ nghĩa và ngữ điệu làm tốt hơn.
+- **LLM** soạn câu trả lời và gọi tool. Đẩy chữ sang TTS theo từng câu ngay khi LLM sinh ra sẽ che được phần lớn độ trễ của nó. Xem [cách chọn LLM](#so-sánh-nhà-cung-cấp).
 - **TTS (tổng hợp giọng nói)** đọc câu trả lời. Thời gian đến âm thanh đầu tiên quan trọng hơn tổng thời gian tổng hợp.
 - **Nhận dạng người nói (voiceprint)**, nếu cần, cho biết ai đang nói: để cá nhân hoá câu trả lời, bỏ qua giọng khác trong phòng, hoặc tách người nói trong cuộc họp.
 
-Cách còn lại là **model speech-to-speech**: một model vừa nghe vừa nói trực tiếp. Nhanh hơn và giữ được sắc thái giọng, nhưng khó kiểm soát chính xác agent sẽ nói gì, và ít lựa chọn model và giọng hơn.
+Cách còn lại là **model speech-to-speech**: một model vừa nghe vừa nói trực tiếp. Nhanh hơn và giữ được sắc thái giọng, nhưng khó kiểm soát chính xác agent sẽ nói gì, và ít lựa chọn model và giọng hơn. Một biến thể mới hơn chia đôi công việc: model giọng nói full-duplex tiếp tục trò chuyện với người dùng, còn phần suy luận và gọi tool được giao cho một model khác ở backend hoặc cho chính agent của bạn (xem "Live or realtime?" trong [Speech-to-speech models](README.md#speech-to-speech-models)).
 
 Độ trễ cộng dồn qua từng khâu, cộng thêm mạng. Hãy đo từ đầu đến cuối: từ lúc người dùng ngừng nói đến khi họ nghe thấy âm thanh đầu tiên. Công cụ đo nằm ở [Evaluation and benchmarks](README.md#evaluation-and-benchmarks).
 
@@ -109,11 +109,18 @@ Cách còn lại là **model speech-to-speech**: một model vừa nghe vừa n�
 > Giá và kết quả benchmark thay đổi quá nhanh để ghi vào danh sách. Khi chọn, hãy xem trang giá của từng nhà cung cấp và các bảng xếp hạng bên dưới.
 
 - **So cùng một đơn vị.** STT tính theo giờ âm thanh hoặc giờ kết nối, TTS theo ký tự, token hoặc phút giọng đọc, speech-to-speech theo token âm thanh hoặc theo phút. Hãy quy về chi phí cho một phút hội thoại, tính cả các tính năng cộng thêm như tách người nói.
-- **Kiểm tra khả năng streaming.** Voice agent cần STT trả kết quả từng phần, và TTS stream được âm thanh, đọc được từ văn bản đang sinh dở.
+- **Kiểm tra khả năng streaming.** Voice agent cần STT trả kết quả từng phần, và TTS stream được âm thanh và bắt đầu đọc khi văn bản mới có một phần.
+- **Chọn LLM theo cả tốc độ lẫn độ chính xác.** Đây thường là khâu chậm nhất, và điều quan trọng là thời gian đến câu đầu tiên chứ không phải tổng thời gian. Benchmark của Pipecat coi khoảng 700 ms đến token trả lời đầu tiên là giới hạn cho phần lớn voice agent. Phần suy luận trước khi trả lời cộng thêm vào mọi lượt, nên hãy thử khi tắt hoặc để ở mức thấp, và kiểm tra xem LLM còn gọi tool và làm theo chỉ dẫn đúng ở cuối một cuộc hội thoại dài hay không.
 - **Model mã nguồn mở tự host** không mất phí theo phút: bạn trả tiền máy và công vận hành.
 - **Thử trên âm thanh của chính bạn,** từ đúng khu vực triển khai: độ trễ và độ chính xác phụ thuộc vào ngôn ngữ, giọng, tiếng ồn và mạng. Với tiếng Việt, hãy dựng một bộ test nhỏ từ cuộc gọi thật, có nhiều giọng vùng miền và một chút tiếng ồn.
 
-Các bảng xếp hạng để bắt đầu: [Coval benchmarks](https://github.com/coval-ai/benchmarks) (độ trễ và độ chính xác của các nhà cung cấp STT, TTS và speech-to-speech, cập nhật liên tục, phương pháp công khai), [Open ASR Leaderboard](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard) (tỉ lệ lỗi từ và tốc độ của model nhận dạng giọng nói mở) và [TTS Arena](https://huggingface.co/spaces/TTS-AGI/TTS-Arena-V2) (người nghe bình chọn mù).
+Các bảng xếp hạng để bắt đầu:
+
+- [Coval benchmarks](https://github.com/coval-ai/benchmarks): độ trễ và độ chính xác của các nhà cung cấp STT, TTS và speech-to-speech, cập nhật liên tục, phương pháp công khai.
+- [Open ASR Leaderboard](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard): tỉ lệ lỗi từ và tốc độ của model nhận dạng giọng nói mở.
+- [TTS Arena](https://huggingface.co/spaces/TTS-AGI/TTS-Arena-V2): người nghe bình chọn mù giữa các model và dịch vụ TTS.
+- [Pipecat voice readiness](https://www.pipecat.ai/benchmarks/voice-readiness): LLM trong hội thoại 30 lượt có gọi tool, xếp theo độ chính xác và thời gian đến câu trả lời đầu tiên.
+- [LiveKit LLM latency](https://livekit.com/benchmarks/latency): thời gian đến token đầu và câu hoàn chỉnh đầu tiên của các LLM dạng dịch vụ, đo liên tục.
 
 <div align="right"><a href="#mục-lục">↑ Về mục lục</a></div>
 
@@ -125,7 +132,7 @@ Bảng đầy đủ của từng nhóm nằm ở bản tiếng Anh.
 | :--- | :--- |
 | [Frameworks](README.md#frameworks) | Framework để xây agent (Pipecat, LiveKit Agents, TEN, OpenAI Agents SDK…), nền tảng tự host thay cho Vapi/Retell, SDK phía client, ví dụ mẫu. |
 | [Telephony and transport](README.md#telephony-and-transport) | Đưa âm thanh tới agent: máy chủ WebRTC, SIP, Asterisk, Twilio Media Streams. |
-| [Voice activity detection](README.md#voice-activity-detection-and-audio-cleanup) | VAD, lọc nhiễu và tách giọng (voice isolation): giữ giọng người nói chính, bỏ tiếng ồn và giọng người khác xung quanh. |
+| [Voice activity detection](README.md#voice-activity-detection-and-audio-cleanup) | VAD, khử tiếng vọng, lọc nhiễu và tách giọng (voice isolation): giữ giọng người nói chính, bỏ tiếng ồn và giọng người khác xung quanh. |
 | [Turn detection](README.md#turn-detection) | Model đoán người dùng đã nói xong chưa, thay cho việc chờ im lặng cố định. |
 | [Speaker recognition](README.md#speaker-recognition-voiceprint) | Voiceprint, tách người nói (diarization), phát hiện giọng giả và watermark. |
 | [Speech-to-text](README.md#speech-to-text) | Model ASR, server streaming, runtime chạy trên thiết bị. |
@@ -149,10 +156,26 @@ Model, dữ liệu và dịch vụ cho voice agent tiếng Việt.
 
 **Model dạng dịch vụ có hỗ trợ tiếng Việt:** [Soniox](https://soniox.com/platform/vietnamese) cho STT và TTS streaming, [ElevenLabs](https://elevenlabs.io/) cho STT (Scribe) và TTS độ trễ thấp (Flash), và các API speech-to-speech [Gemini Live](https://aistudio.google.com/docs/live-api), [OpenAI Realtime](https://developers.openai.com/api/docs/guides/realtime), [Soniox Omnio](https://soniox.com/omnio) (full duplex). Hãy thử trên chính bản ghi của bạn: độ chính xác thay đổi theo giọng vùng miền, tiếng ồn và từ vựng.
 
-**Model mở đa ngôn ngữ có ghi tiếng Việt trong model card:** STT [Qwen3-ASR](https://huggingface.co/Qwen/Qwen3-ASR-1.7B), [VibeVoice-ASR](https://huggingface.co/microsoft/VibeVoice-ASR), [Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0), [Nemotron ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b), [Whisper](https://github.com/openai/whisper), [Moonshine](https://github.com/moonshine-ai/moonshine) và [sherpa-onnx](https://huggingface.co/csukuangfj/sherpa-onnx-zipformer-vi-2025-04-20) (Zipformer); TTS [OmniVoice](https://github.com/k2-fsa/OmniVoice) (không dùng thương mại), [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), [MOSS-TTS v1.5](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5), [ZONOS3-Mini](https://huggingface.co/Zyphra/ZONOS3-Mini), [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), [Piper](https://huggingface.co/rhasspy/piper-voices/tree/main/vi/vi_VN) (giọng vi_VN), [Magpie TTS Multilingual](https://huggingface.co/nvidia/magpie_tts_multilingual_357m) (NVIDIA Open Model License, được dùng thương mại, fine-tune được bằng NeMo; năm giọng có sẵn đều là người nói tiếng Anh, không clone giọng) và [Fish Audio S2 Pro](https://huggingface.co/fishaudio/s2-pro) (giấy phép nghiên cứu); đưa giọng nói thẳng vào LLM: [Ultravox](https://huggingface.co/fixie-ai/ultravox-v0_5-llama-3_1-8b); speech-to-speech: [Sophon-Realtime](https://github.com/adventists-ai/sophon-realtime) (full-duplex, Apache-2.0, tiếng Việt nằm trong 14 ngôn ngữ nhóm tác giả liệt kê) và [Qwen3-Omni](https://github.com/QwenLM/Qwen3-Omni) (nghe được tiếng Việt nhưng chỉ nói được 10 ngôn ngữ khác). Có tên trong danh sách ngôn ngữ chưa chắc đã nói tốt tiếng Việt: hãy thử trước khi chọn.
+**Model mở đa ngôn ngữ có ghi tiếng Việt trong model card.** Có tên trong danh sách ngôn ngữ chưa chắc đã xử lý tốt tiếng Việt, nên hãy thử trước khi chọn. Kích thước, khả năng streaming và giấy phép được so sánh trong các bảng [STT](README.md#choosing-an-open-stt-model), [TTS](README.md#choosing-an-open-tts-model) và [speech-to-speech](README.md#choosing-an-open-model).
+
+- **STT streaming:** [Nemotron 3.5 ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b), [Moonshine](https://github.com/moonshine-ai/moonshine) (Tiny Streaming), [Vosk](https://alphacephei.com/vosk/models) và [tinyasr](https://github.com/dkaraush/tinyasr) (GPL-3.0).
+- **STT offline hoặc theo đoạn:** [Qwen3-ASR](https://huggingface.co/Qwen/Qwen3-ASR-1.7B), [VibeVoice-ASR](https://huggingface.co/microsoft/VibeVoice-ASR), [Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0), [Whisper](https://github.com/openai/whisper) và một [Zipformer cho sherpa-onnx](https://huggingface.co/csukuangfj/sherpa-onnx-zipformer-vi-2025-04-20).
+- **Nhận biết lượt nói:** [Smart Turn](https://github.com/pipecat-ai/smart-turn). Model của LiveKit và Fish Audio không ghi hỗ trợ tiếng Việt.
+- **TTS có clone giọng:** [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), [MOSS-TTS v1.5](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5), [ZONOS3-Mini](https://huggingface.co/Zyphra/ZONOS3-Mini), [Fish Audio Drama 3](https://huggingface.co/fishaudio/drama-3) (miễn phí khi doanh thu dưới một mức trần) và [OmniVoice](https://github.com/k2-fsa/OmniVoice) (không dùng thương mại).
+- **TTS chỉ có giọng sẵn:** [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), [Piper](https://huggingface.co/rhasspy/piper-voices/tree/main/vi/vi_VN) (giọng vi_VN) và [Magpie TTS Multilingual](https://huggingface.co/nvidia/magpie_tts_multilingual_357m) (năm giọng của người nói tiếng Anh; fine-tune được bằng NeMo).
+- **Đưa giọng nói thẳng vào LLM, trả lời bằng chữ:** [Ultravox](https://huggingface.co/fixie-ai/ultravox-v0_5-llama-3_1-8b).
+- **Speech-to-speech:** [Sophon-Realtime](https://github.com/adventists-ai/sophon-realtime) (full-duplex). [Qwen3-Omni](https://github.com/QwenLM/Qwen3-Omni) nghe được tiếng Việt nhưng chỉ trả lời thành tiếng bằng 10 ngôn ngữ khác.
+
+**Gợi ý chọn nhanh cho voice agent tiếng Việt:**
+
+- **Nghe, dùng được trong sản phẩm thương mại đóng mã nguồn:** Nemotron 3.5 ASR Streaming trên GPU, Moonshine Tiny Streaming trên thiết bị, hoặc các model tiếng Việt của Vosk. Cả ba đều streaming thật sự. VietNote, Eliana, VieGem, Gipformer và Zipformer 30M của hynt cũng có bản streaming nhưng không cho dùng thương mại; tinyasr theo GPL-3.0 nên app phân phối kèm model phải mở mã nguồn.
+- **Nói, chạy trên CPU, streaming, dùng thương mại được:** VieNeu-TTS v3 Turbo, ZONOS3-Mini và ZeroTTS. Hai model đầu clone được giọng; ZeroTTS chỉ có tám giọng sẵn.
+- **Nói, chạy trên GPU, streaming, có clone giọng:** VoxCPM2 và MOSS-TTS v1.5 (bản 4B), hoặc Fish Audio Drama 3 nếu doanh thu dưới mức trần.
+
+Độ chính xác và chất lượng giọng chênh nhau nhiều, nên hãy đo trên cuộc gọi thật và nghe thử với câu của chính bạn, có cả tên riêng, chữ số và từ tiếng Anh.
 
 > [!TIP]
-> Cột **Giấy phép** ghi giấy phép của code mà GitHub nhận diện được, hoặc giấy phép của weights nếu chặt hơn. "Not stated" là không ghi giấy phép, "Commercial" là dịch vụ trả phí.
+> Cột **Giấy phép** ghi giấy phép của code mà GitHub nhận diện được, hoặc giấy phép của weights nếu chặt hơn. "Other" là giấy phép riêng hoặc GitHub không nhận diện được, hãy đọc kỹ trước khi dùng. "Not stated" là không ghi giấy phép: mặc định bạn chưa được phép dùng lại. "Commercial" là dịch vụ trả phí.
 
 ### Nhận dạng giọng nói tiếng Việt
 

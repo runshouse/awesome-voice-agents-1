@@ -186,7 +186,7 @@ Common starting points for each need, not a ranking. Each name links to its entr
 | Tests before launch | [τ²-bench](https://github.com/sierra-research/tau2-bench) for tasks, [voicetest](https://github.com/voicetestdev/voicetest) for simulated calls | [Evaluation and benchmarks](#evaluation-and-benchmarks) |
 
 > [!TIP]
-> **Reading the License column.** It shows the code licence GitHub detects, or the model-weights licence when that is stricter (for example `CC-BY-NC (weights)`). "Other" means a custom or undetected licence: read it before shipping. "Commercial" marks paid services.
+> **Reading the License column.** It shows the code licence GitHub detects, or the model-weights licence when that is stricter (for example `CC-BY-NC (weights)`). "Other" means a custom or undetected licence: read it before shipping. "Not stated" means the project gives no licence, so by default you have no permission to reuse it. "Commercial" marks paid services; "Commercial, free tier" ones are free within limits.
 
 <div align="right"><a href="#contents">↑ Back to contents</a></div>
 
@@ -317,7 +317,7 @@ Voice activity detection (VAD) tells speech from silence and noise. It gates STT
 
 ### Echo cancellation
 
-On a loudspeaker the microphone also picks up the agent's own voice, and without echo cancellation the agent interrupts itself. Browsers do this for you when you capture audio with `echoCancellation` on, and WebRTC mobile SDKs and phone networks usually do too. On your own hardware, or in a native app that opens the microphone directly, you have to add it. A canceller needs the audio being played as a reference signal, closely aligned in time with the microphone, and it runs before noise suppression, VAD and STT.
+On a loudspeaker the microphone also picks up the agent's own voice, and without echo cancellation the agent interrupts itself. Browsers do this for you when you capture audio with `echoCancellation` on, and WebRTC mobile SDKs usually do too. On your own hardware, or in a native app that opens the microphone directly, you have to add it. A canceller needs the audio being played as a reference signal, closely aligned in time with the microphone, and it runs before noise suppression, VAD and STT.
 
 | Name | Stars | License | Description |
 | :--- | :--- | :--- | :--- |
@@ -817,7 +817,15 @@ This section is also in the [Vietnamese guide](README.vi.md#giọng-nói-tiếng
 
 **Hosted models with Vietnamese support:** [Soniox](https://soniox.com/platform/vietnamese) for streaming STT and TTS, [ElevenLabs](https://elevenlabs.io/) for STT (Scribe) and low-latency TTS (Flash), and the speech-to-speech APIs [Gemini Live](https://aistudio.google.com/docs/live-api), [OpenAI Realtime](https://developers.openai.com/api/docs/guides/realtime) and [Soniox Omnio](https://soniox.com/omnio) (full duplex). Try them on your own recordings: accuracy varies with accent, background noise and vocabulary.
 
-**Multilingual open models whose cards list Vietnamese:** speech-to-text [Qwen3-ASR](https://huggingface.co/Qwen/Qwen3-ASR-1.7B), [VibeVoice-ASR](https://huggingface.co/microsoft/VibeVoice-ASR), [Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0), [Nemotron ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b), [Whisper](https://github.com/openai/whisper), [Moonshine](https://github.com/moonshine-ai/moonshine) and [sherpa-onnx](https://huggingface.co/csukuangfj/sherpa-onnx-zipformer-vi-2025-04-20) (Zipformer); text-to-speech [OmniVoice](https://github.com/k2-fsa/OmniVoice) (non-commercial), [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), [MOSS-TTS v1.5](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5), [ZONOS3-Mini](https://huggingface.co/Zyphra/ZONOS3-Mini), [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), [Piper](https://huggingface.co/rhasspy/piper-voices/tree/main/vi/vi_VN) (vi_VN voices), [Magpie TTS Multilingual](https://huggingface.co/nvidia/magpie_tts_multilingual_357m) (NVIDIA Open Model License, commercial use allowed, fine-tunable with NeMo; five preset English-speaker voices, no voice cloning) and [Fish Audio S2 Pro](https://huggingface.co/fishaudio/s2-pro) (research licence); speech input for an LLM [Ultravox](https://huggingface.co/fixie-ai/ultravox-v0_5-llama-3_1-8b); speech-to-speech [Sophon-Realtime](https://github.com/adventists-ai/sophon-realtime) (full duplex, Apache-2.0, Vietnamese among the 14 languages its authors list) and [Qwen3-Omni](https://github.com/QwenLM/Qwen3-Omni) (hears Vietnamese but answers aloud only in 10 other languages). Listing a language is not the same as handling it well: test before you choose.
+**Multilingual open models whose cards list Vietnamese.** Listing a language is not the same as handling it well, so test before you choose. Sizes, streaming and licences are compared in the tables for [STT](#choosing-an-open-stt-model), [TTS](#choosing-an-open-tts-model) and [speech-to-speech](#choosing-an-open-model).
+
+- **Speech-to-text, streaming:** [Nemotron 3.5 ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b), [Moonshine](https://github.com/moonshine-ai/moonshine) (Tiny Streaming), [Vosk](https://alphacephei.com/vosk/models) and [tinyasr](https://github.com/dkaraush/tinyasr) (GPL-3.0).
+- **Speech-to-text, offline or chunked:** [Qwen3-ASR](https://huggingface.co/Qwen/Qwen3-ASR-1.7B), [VibeVoice-ASR](https://huggingface.co/microsoft/VibeVoice-ASR), [Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0), [Whisper](https://github.com/openai/whisper) and a [Zipformer for sherpa-onnx](https://huggingface.co/csukuangfj/sherpa-onnx-zipformer-vi-2025-04-20).
+- **Turn detection:** [Smart Turn](https://github.com/pipecat-ai/smart-turn). The detectors from LiveKit and Fish Audio do not list Vietnamese.
+- **Text-to-speech with voice cloning:** [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), [MOSS-TTS v1.5](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5), [ZONOS3-Mini](https://huggingface.co/Zyphra/ZONOS3-Mini), [Fish Audio Drama 3](https://huggingface.co/fishaudio/drama-3) (free below a revenue cap) and [OmniVoice](https://github.com/k2-fsa/OmniVoice) (non-commercial).
+- **Text-to-speech with preset voices:** [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), [Piper](https://huggingface.co/rhasspy/piper-voices/tree/main/vi/vi_VN) (vi_VN voices) and [Magpie TTS Multilingual](https://huggingface.co/nvidia/magpie_tts_multilingual_357m) (five English speakers' voices; can be fine-tuned with NeMo).
+- **Speech into an LLM, text out:** [Ultravox](https://huggingface.co/fixie-ai/ultravox-v0_5-llama-3_1-8b).
+- **Speech-to-speech:** [Sophon-Realtime](https://github.com/adventists-ai/sophon-realtime) (full duplex). [Qwen3-Omni](https://github.com/QwenLM/Qwen3-Omni) understands Vietnamese but answers aloud only in 10 other languages.
 
 ### Vietnamese speech-to-text
 
