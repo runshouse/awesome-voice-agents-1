@@ -82,14 +82,14 @@ Cách còn lại là **model speech-to-speech**: một model vừa nghe vừa n�
 
 ## Bắt đầu từ đâu
 
-Đây là những lựa chọn phổ biến để bắt đầu cho từng nhu cầu, không phải bảng xếp hạng. Mỗi tên dẫn tới project; cột cuối dẫn tới bảng có thêm lựa chọn khác.
+Đây là những lựa chọn phổ biến để bắt đầu cho từng nhu cầu, không phải bảng xếp hạng. Mỗi tên dẫn tới project; cột cuối dẫn tới bảng có thêm lựa chọn khác. Bảng này chọn chung cho mọi ngôn ngữ, và một số lựa chọn, nhất là TTS, không có tiếng Việt: nếu làm agent tiếng Việt, hãy bắt đầu từ dòng **Tiếng Việt**.
 
 | Bạn cần | Bắt đầu với | Xem thêm |
 | :--- | :--- | :--- |
 | Framework để xây agent | [Pipecat](https://github.com/pipecat-ai/pipecat) hoặc [LiveKit Agents](https://github.com/livekit/agents) | [Frameworks](README.md#frameworks) |
 | Thử nhanh trên máy | [FastRTC](https://github.com/gradio-app/fastrtc) hoặc [Hugging Face speech-to-speech](https://github.com/huggingface/speech-to-speech) | [Starters and examples](README.md#starters-and-examples) |
 | Phát hiện giọng nói (VAD) | [Silero VAD](https://github.com/snakers4/silero-vad) | [VAD](README.md#voice-activity-detection-and-audio-cleanup) |
-| Nhận biết lượt nói | [Smart Turn](https://github.com/pipecat-ai/smart-turn), hoặc [bộ phát hiện có sẵn trong LiveKit Agents](https://docs.livekit.io/agents/logic/turns/turn-detector/) | [Turn detection](README.md#turn-detection) |
+| Nhận biết lượt nói | [Smart Turn](https://github.com/pipecat-ai/smart-turn), hoặc [bộ phát hiện có sẵn trong LiveKit Agents](https://docs.livekit.io/agents/logic/turns/turn-detector/) (không hỗ trợ tiếng Việt) | [Turn detection](README.md#turn-detection) |
 | STT streaming trên GPU của mình | [Nemotron 3.5 ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) hoặc [Kyutai STT](https://github.com/kyutai-labs/delayed-streams-modeling) | [Choosing an open STT model](README.md#choosing-an-open-stt-model) |
 | STT chạy trên thiết bị | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), [whisper.cpp](https://github.com/ggml-org/whisper.cpp) hoặc [Moonshine](https://github.com/moonshine-ai/moonshine) | [On-device runtimes](README.md#on-device-runtimes) |
 | TTS chạy trên CPU | [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) hoặc [Kitten TTS](https://github.com/KittenML/KittenTTS) | [Choosing an open TTS model](README.md#choosing-an-open-tts-model) |
@@ -98,7 +98,7 @@ Cách còn lại là **model speech-to-speech**: một model vừa nghe vừa n�
 | Số điện thoại cho agent | [Twilio Media Streams](https://www.twilio.com/docs/voice/media-streams), hoặc [jambonz](https://github.com/jambonz/jambonz-feature-server) nếu muốn tự host | [Telephony and transport](README.md#telephony-and-transport) |
 | Biết ai đang nói | [WeSpeaker](https://github.com/wenet-e2e/wespeaker) cho voiceprint, [pyannote.audio](https://github.com/pyannote/pyannote-audio) để tách người nói | [Speaker recognition](README.md#speaker-recognition-voiceprint) |
 | Loa, đồ chơi hay robot dùng ESP32 | [XiaoZhi ESP32](https://github.com/78/xiaozhi-esp32) với [xiaozhi-esp32-server](https://github.com/xinnan-tech/xiaozhi-esp32-server) | [Devices and IoT](README.md#devices-and-iot) |
-| Tiếng Việt | [Nemotron 3.5 ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) trên GPU hoặc [Moonshine](https://github.com/moonshine-ai/moonshine) Tiny Streaming trên CPU để nghe, [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) để nói; [Soniox](https://soniox.com/platform/vietnamese) nếu cần API streaming có sẵn cho cả hai | [Giọng nói tiếng Việt](#giọng-nói-tiếng-việt) |
+| Tiếng Việt | [Nemotron 3.5 ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) trên GPU hoặc [Moonshine](https://github.com/moonshine-ai/moonshine) Tiny Streaming trên CPU để nghe, [Smart Turn](https://github.com/pipecat-ai/smart-turn) để nhận biết lượt nói, [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) để nói; [Soniox](https://soniox.com/platform/vietnamese) nếu cần API streaming có sẵn cho cả hai | [Giọng nói tiếng Việt](#giọng-nói-tiếng-việt) |
 | Kiểm thử trước khi ra mắt | [τ²-bench](https://github.com/sierra-research/tau2-bench) để chấm nhiệm vụ, [voicetest](https://github.com/voicetestdev/voicetest) để giả lập cuộc gọi | [Evaluation and benchmarks](README.md#evaluation-and-benchmarks) |
 
 <div align="right"><a href="#mục-lục">↑ Về mục lục</a></div>
@@ -169,8 +169,8 @@ Model, dữ liệu và dịch vụ cho voice agent tiếng Việt.
 **Gợi ý chọn nhanh cho voice agent tiếng Việt:**
 
 - **Nghe, dùng được trong sản phẩm thương mại đóng mã nguồn:** Nemotron 3.5 ASR Streaming trên GPU, Moonshine Tiny Streaming trên thiết bị, hoặc các model tiếng Việt của Vosk. Cả ba đều streaming thật sự. VietNote, Eliana, VieGem, Gipformer và Zipformer 30M của hynt cũng có bản streaming nhưng không cho dùng thương mại; tinyasr theo GPL-3.0 nên app phân phối kèm model phải mở mã nguồn.
-- **Nói, chạy trên CPU, streaming, dùng thương mại được:** VieNeu-TTS v3 Turbo, ZONOS3-Mini và ZeroTTS. Hai model đầu clone được giọng; ZeroTTS chỉ có tám giọng sẵn.
-- **Nói, chạy trên GPU, streaming, có clone giọng:** VoxCPM2 và MOSS-TTS v1.5 (bản 4B), hoặc Fish Audio Drama 3 nếu doanh thu dưới mức trần.
+- **Nói, thời gian thực trên CPU, streaming, dùng thương mại được:** VieNeu-TTS v3 Turbo và ZeroTTS, đều làm riêng cho tiếng Việt. VieNeu clone được giọng; ZeroTTS chỉ có tám giọng sẵn.
+- **Nói, chạy trên GPU, streaming, có clone giọng, dùng thương mại được:** ZONOS3-Mini (chạy được cả trên CPU, nhưng hãy đo tốc độ trước), VoxCPM2 và MOSS-TTS v1.5 (bản 4B), hoặc Fish Audio Drama 3 nếu doanh thu dưới mức trần.
 
 Độ chính xác và chất lượng giọng chênh nhau nhiều, nên hãy đo trên cuộc gọi thật và nghe thử với câu của chính bạn, có cả tên riêng, chữ số và từ tiếng Anh.
 
@@ -185,7 +185,7 @@ Model, dữ liệu và dịch vụ cho voice agent tiếng Việt.
 | [VietASR](https://github.com/dangvansam/viet-asr) | ![GitHub stars](https://badgen.net/github/stars/dangvansam/viet-asr) | Apache-2.0 | Zipformer transducer (86M) xuất luôn chữ hoa, dấu câu và chữ số trong một lượt. |
 | [Gipformer](https://github.com/ggroup-ai-lab/gipformer) | ![GitHub stars](https://badgen.net/github/stars/ggroup-ai-lab/gipformer) | CC-BY-NC-4.0 | Zipformer transducer 68M, tối ưu cho âm thanh tổng đài nhiều nhiễu và giọng các vùng miền; bản 1.5 có thêm model streaming với chunk 640 ms, xuất ONNX cho sherpa-onnx. Từ 17/12/2026, mọi checkpoint chuyển từ MIT sang CC BY-NC 4.0, không dùng thương mại. |
 | [Zipformer 30M RNNT (6000h)](https://huggingface.co/hynt/Zipformer-30M-RNNT-6000h) | Hugging Face | CC-BY-NC-ND-4.0 | Transducer nhỏ (30M), train trên 6.000 giờ tiếng Việt, chạy nhanh trên CPU. Có thêm [checkpoint streaming](https://huggingface.co/hynt/Zipformer-30M-RNNT-Streaming-6000h) giải mã theo chunk 16, 32 hoặc 64 frame. |
-| [ViStreamASR](https://github.com/nguyenvulebinh/ViStreamASR) | ![GitHub stars](https://badgen.net/github/stars/nguyenvulebinh/ViStreamASR) | Not stated | Nhận dạng tiếng Việt streaming theo thời gian thực. |
+| [ViStreamASR](https://github.com/nguyenvulebinh/ViStreamASR) | ![GitHub stars](https://badgen.net/github/stars/nguyenvulebinh/ViStreamASR) | Not stated | Nhận dạng tiếng Việt streaming theo thời gian thực. Không có commit mới từ tháng 7/2025. |
 | [wav2vec2 Vietnamese 250h](https://huggingface.co/nguyenvulebinh/wav2vec2-base-vietnamese-250h) | Hugging Face | CC-BY-NC-4.0 | wav2vec 2.0 fine-tune trên 250 giờ tiếng Việt. |
 | [QUAN-Transcribe](https://github.com/qnguyen3/QUAN-Transcribe) | ![GitHub stars](https://badgen.net/github/stars/qnguyen3/QUAN-Transcribe) | Gemma (weights) | ASR tiếng Việt tốc độ cao, dùng backbone EmbeddingGemma. Weights cần xin quyền truy cập, theo Gemma Terms of Use. |
 | [Parakeet CTC 0.6B Vietnamese](https://huggingface.co/nvidia/parakeet-ctc-0.6b-Vietnamese) | Hugging Face | NVIDIA Open Model License | ASR tiếng Việt pha tiếng Anh của NVIDIA, train trên hơn 2.000 giờ, có dấu câu và viết hoa; được phép dùng thương mại. |
