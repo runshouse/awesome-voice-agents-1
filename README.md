@@ -943,6 +943,7 @@ Hosted STT and TTS commonly plugged into the frameworks above. The list is not e
 | [Inworld](https://docs.inworld.ai/introduction) | – | Commercial | Realtime TTS with voice cloning, plus STT and a realtime speech-to-speech API. |
 | [Rime](https://docs.rime.ai/) | – | Commercial | TTS built for voice agents, plus STT. |
 | [Cartesia](https://www.cartesia.ai/) | – | Commercial | Low-latency streaming TTS (Sonic) and STT, built for agents. |
+| [60db](https://60db.ai/) | – | Commercial | Streaming TTS and realtime STT on one API, with phone numbers for phone agents. |
 
 ### Voice agent platforms
 
